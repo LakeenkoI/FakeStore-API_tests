@@ -14,7 +14,6 @@ public class Specifications {
     public static RequestSpecification requestSpec(){
         RequestSpecBuilder builder = new RequestSpecBuilder()
                 .setBaseUri(ConfigReader.getBaseUrl())
-                .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON);
 
         if (ConfigReader.isLoggingEnabled()) {
