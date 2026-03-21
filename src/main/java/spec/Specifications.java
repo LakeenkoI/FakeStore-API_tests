@@ -25,9 +25,23 @@ public class Specifications {
         return builder.build();
     }
 
+    public static RequestSpecification requestSpecWithBody() {
+        return new RequestSpecBuilder()
+                .addRequestSpecification(requestSpec())
+                .setContentType(ContentType.JSON)
+                .build();
+    }
+
     public static ResponseSpecification responseSpec200() {
         return new ResponseSpecBuilder()
                 .expectStatusCode(200)
+                .expectContentType(ContentType.JSON)
+                .build();
+    }
+
+    public static ResponseSpecification responseSpec201(){
+        return new ResponseSpecBuilder()
+                .expectStatusCode(404)
                 .expectContentType(ContentType.JSON)
                 .build();
     }
